@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR team page</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><strong>HR Help Desk: team page</strong><a href="/">Staff page</a></header>
+<main>
+  <h1 id="head">Questions waiting for you</h1>
+  <div class="stats" id="stats"></div>
+  <div class="two">
+    <section>
+      <div class="row"><button id="open" aria-pressed="true">Waiting</button><button id="done" aria-pressed="false">Replied</button></div>
+      <div id="list"></div>
+    </section>
+    <section><h2>What staff ask about</h2><div id="topics"></div></section>
+  </div>
+</main>
+<footer>Staff are told not to type names or private details, but some may. Treat these questions as private.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const names = {ask_hr: "office matters", not_labour_law: "not work", working_hours: "working hours"};
+let done = false;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error("Something went wrong");
+  return r.json();
+}
+function make(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+async function showStats() {
+  const s = await api("/api/hr/stats");
+  $("head").textContent = s.waiting === 1 ? "1 question is waiting for you" : `${s.waiting} questions are waiting for you`;
+  const items = [["Asked", s.questions], ["Answered from the law", s.answered], ["Not sure, sent to HR", s.sent_to_hr],
+    ["Not about work", s.off_topic], ["Said it helped", `${s.helpful}/${s.helpful + s.not_helpful}`],
+    ["Seconds per answer", (s.average_ms / 1000).toFixed(1)]];
+  $("stats").replaceChildren(...items.map(([k, v]) => {
+    const d = make("div", "");
+    d.append(make("b", v), make("span", k, "small"));
+    return d;
+  }));
+  const top = Math.max(1, ...s.topics.map(t => t.count));
+  $("topics").replaceChildren(...s.topics.map(t => {
+    const d = make("div", "", "bar"), cell = make("span", ""), i = make("i", "");
+    i.style.width = 100 * t.count / top + "%";
+    cell.append(i);
+    d.append(make("span", names[t.topic] || t.topic), cell, make("span", t.count));
+    return d;
+  }));
+}
+function card(t) {
+  const d = make("div", "", "ticket");
+  d.append(make("h2", t.question));
+  d.append(make("p", `${new Date(t.opened_at).toLocaleString()} · why: ${t.reason}`, "soft small"));
+  if (t.bot_answer) d.append(make("p", `The app answered (Section ${t.section}): ${t.bot_answer}`, "small"));
+  if (t.related.length) d.append(make("p", "Closest sections: " + t.related.map(r => `${r.number} (${r.title})`).join(", "), "small"));
+  if (t.reply) { d.append(make("p", "Reply: " + t.reply)); return d; }
+  const box = make("textarea", ""), send = make("button", "Send reply", "main");
+  box.rows = 2; box.id = "reply-" + t.id; box.setAttribute("aria-label", "Reply to: " + t.question);
+  send.style.marginTop = "8px";
+  send.onclick = async () => {
+    if (box.value.trim().length < 2) { box.focus(); return; }
+    send.disabled = true;
+    await api(`/api/hr/tickets/${t.id}/reply`, {reply: box.value});
+    load();
+  };
+  d.append(box, send);
+  return d;
+}
+async function load() {
+  showStats();
+  const rows = await api("/api/hr/tickets?done=" + done);
+  $("list").replaceChildren(...(rows.length ? rows.map(card) : [make("p", done ? "No replies yet." : "Nothing is waiting. Well done.", "ticket soft")]));
+  $("open").setAttribute("aria-pressed", !done);
+  $("done").setAttribute("aria-pressed", done);
+}
+$("open").onclick = () => { done = false; load(); };
+$("done").onclick = () => { done = true; load(); };
+load();
+</script>
+</body>
+</html>

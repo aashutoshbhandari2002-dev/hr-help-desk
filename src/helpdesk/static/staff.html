@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR help desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><strong>HR Help Desk</strong><a href="/hr">HR team page</a></header>
+<main>
+  <h1>Ask about your rights at work</h1>
+  <p class="soft">Leave, overtime, pay, notice, maternity and more. Ask in English or नेपाली. Answers come from Nepal's Labour Act 2017 (2074).</p>
+  <form class="ask" id="form">
+    <label for="question"><b>Your question</b></label>
+    <textarea id="question" rows="2" maxlength="500" minlength="3" required placeholder="How many sick days do I get in a year?"></textarea>
+    <div class="row"><button class="main" id="send">Ask</button><span class="soft small">Please do not type names or private details.</span></div>
+  </form>
+  <div class="row chips" id="examples"></div>
+  <section id="answer" aria-live="polite" hidden>
+    <div><div class="soft" id="label"></div><div class="number" id="number"></div></div>
+    <div>
+      <h2 id="title"></h2>
+      <p class="big" id="text"></p>
+      <div class="note" id="update" hidden></div>
+      <p id="ticket" hidden></p>
+      <details id="lawbox" hidden><summary>Read the law text</summary><p class="law" id="law"></p></details>
+      <p class="soft small" id="related"></p>
+      <div class="row" id="buttons" hidden>
+        <span>Did this help?</span>
+        <button data-help="true">Yes</button><button data-help="false">No</button>
+        <button id="person">Ask a person in HR</button>
+      </div>
+    </div>
+  </section>
+  <section id="mine" hidden style="margin-top:36px">
+    <h2>Your questions with HR</h2>
+    <p class="soft small">Saved in this browser only.</p>
+    <div id="tickets"></div>
+  </section>
+</main>
+<footer>This is not legal advice. The English law text is an unofficial translation and the law may have been changed since. Check with HR before you make a decision.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const examples = ["How is overtime paid?", "How much notice do I give before I quit?", "At what age do I retire?", "सुत्केरी बिदा कति हप्ता हुन्छ?", "Can I work from home on Fridays?"];
+let current = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || "Something went wrong");
+  return r.json();
+}
+const saved = () => { try { return JSON.parse(localStorage.getItem("tickets") || "[]"); } catch { return []; } };
+function keep(code) {
+  localStorage.setItem("tickets", JSON.stringify([code, ...saved()].slice(0, 20)));
+  $("ticket").hidden = false;
+  $("ticket").textContent = "HR has your question. The reply will show below on this page.";
+  showTickets();
+}
+
+function show(a) {
+  current = a.id;
+  const ok = a.status === "answered";
+  $("answer").hidden = false;
+  $("label").textContent = ok ? "Section" : a.status === "hr" ? "Sent to HR" : "Not a work question";
+  $("number").textContent = ok ? a.section : "?";
+  $("title").textContent = a.section_title;
+  $("text").textContent = a.text;
+  $("update").hidden = !a.update;
+  $("update").textContent = a.update ? "Changed or corrected since this translation: " + a.update : "";
+  $("lawbox").hidden = !ok;
+  $("lawbox").open = a.written_by === "law";
+  $("law").textContent = a.section_text.replace(/ (?=\(\d+\) )/g, "\n");
+  $("related").textContent = a.related.length
+    ? "Other sections that may help: " + a.related.map(r => `${r.number} (${r.title})`).join(", ") : "";
+  $("buttons").hidden = !ok;
+  $("buttons").querySelectorAll("button").forEach(b => b.disabled = false);
+  $("ticket").hidden = true;
+  if (a.ticket_code) keep(a.ticket_code);
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("send").disabled = true;
+  $("send").textContent = "Looking in the law…";
+  try { show(await api("/api/ask", {question: $("question").value})); }
+  catch (err) { alert(err.message); }
+  $("send").disabled = false;
+  $("send").textContent = "Ask";
+};
+$("question").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
+document.querySelectorAll("[data-help]").forEach(b => b.onclick = async () => {
+  await api(`/api/questions/${current}/feedback`, {helpful: b.dataset.help === "true"});
+  document.querySelectorAll("[data-help]").forEach(x => x.disabled = true);
+});
+$("person").onclick = async () => {
+  $("person").disabled = true;
+  keep((await api(`/api/questions/${current}/send-to-hr`, {})).ticket_code);
+};
+for (const q of examples) {
+  const b = document.createElement("button");
+  b.textContent = q;
+  b.onclick = () => { $("question").value = q; $("form").requestSubmit(); };
+  $("examples").append(b);
+}
+async function showTickets() {
+  const list = (await Promise.all(saved().map(c => api("/api/tickets/" + c).catch(() => null)))).filter(Boolean);
+  $("mine").hidden = !list.length;
+  $("tickets").replaceChildren(...list.map(t => {
+    const d = document.createElement("div"), q = document.createElement("b"), r = document.createElement("p");
+    d.className = "ticket";
+    q.textContent = t.question;
+    r.textContent = t.reply ? "HR: " + t.reply : "Waiting for HR";
+    d.append(q, r);
+    return d;
+  }));
+}
+showTickets();
+</script>
+</body>
+</html>
