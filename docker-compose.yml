@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: helpdesk
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U helpdesk
+      interval: 3s
+      retries: 20
+
+  # downloads the free models once, then stops
+  models:
+    build: .
+    image: nepal-hr-help-desk
+    command: python scripts/download_models.py ${MODEL_ARGS:-}
+    volumes: [models:/models]
+
+  app:
+    image: nepal-hr-help-desk
+    environment:
+      DATABASE_URL: postgresql+psycopg://helpdesk:${DB_PASSWORD}@db:5432/helpdesk
+      HR_PASSWORD: ${HR_PASSWORD:?set HR_PASSWORD in .env}
+      LLM_URL: ${LLM_URL:-}
+    volumes: [models:/models]
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      models: {condition: service_completed_successfully}
+
+  # optional, needs about 1.5 GB of memory: docker compose --profile llm up
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    profiles: [llm]
+    command: -m /models/llm/qwen3.5-0.8b-q4.gguf -c 2048 -np 1 --host 0.0.0.0 --port 8080 --no-webui
+    volumes: [models:/models]
+    depends_on:
+      models: {condition: service_completed_successfully}
+
+volumes:
+  db:
+  models:
