@@ -1,0 +1,19 @@
+{
+ "source": "https://lawcommission.gov.np/content/13309/",
+ "checked_on": "2026-12-30",
+ "how": "Read by eye from the amendment marks in the official Nepali copy and compared with the English translation.",
+ "updates": [
+  {"section": 2, "kind": "amended", "year": "2075", "note": "The office is now called the Labour and Employment Office and the ministry has a new name."},
+  {"section": 22, "kind": "amended", "year": "2075", "note": "An exception was added for investment agreements signed with government approval."},
+  {"section": 40, "kind": "translation", "year": "", "note": "The official Nepali text says one day off every WEEK. The English translation says 'month' by mistake."},
+  {"section": 53, "kind": "amended", "year": "2075", "note": "Sub-section (7), about people who get a pension, was removed."},
+  {"section": 54, "kind": "translation", "year": "", "note": "The official Nepali text says the employer and the worker each pay HALF of the medical insurance cost."},
+  {"section": 106, "kind": "amended", "year": "2075", "note": "A small wording change in sub-section (4)."},
+  {"section": 113, "kind": "amended", "year": "2082", "note": "A small wording change in sub-section (1)."},
+  {"section": 147, "kind": "amended", "year": "2081", "note": "Compulsory retirement age is now SIXTY years. The English translation still says fifty-eight."},
+  {"section": 151, "kind": "amended", "year": "2082", "note": "Sub-section (7), about the oath of office, was added."},
+  {"section": 166, "kind": "amended", "year": "2075", "note": "Sub-sections (6) and (7), about carrying out decisions, were added."},
+  {"section": 177, "kind": "amended", "year": "2075", "note": "The rule about the labour coordination committee was changed."},
+  {"section": 180, "kind": "amended", "year": "2082", "note": "A small wording change in the list of security forces."}
+ ]
+}
