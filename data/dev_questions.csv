@@ -1,0 +1,49 @@
+id,language,topic,sections,key_fact,question
+d1,en,leave,44,12/twelve,Number of paid sick days per year?
+d2,en,leave,43,20/twenty,How is earned home leave worked out?
+d3,en,leave,48,13/thirteen,My husband passed away. How long can I stay home for the rituals?
+d4,en,leave,51,refuse/not a right/cannot be claimed/facility,Is my boss allowed to say no when I ask for home leave?
+d5,en,maternity,45,14/fourteen,Total weeks off for a woman who gives birth?
+d6,en,maternity,45,15/fifteen,"My wife delivers next week, how many days may I stay with her?"
+d7,en,working_hours,31,1.5,Pay rate when I work beyond normal hours?
+d8,en,working_hours,28,8/eight,Longest normal working day?
+d9,en,working_hours,29,not/no,Must I agree when asked to work late?
+d10,en,pay,37,one month/1 month,How big is the festival payment each year?
+d11,en,pay,35,one month/1 month,What is the longest gap allowed between two paydays?
+d12,en,pay,38,tax/provident/absent,For what reasons may an employer take money out of wages?
+d13,en,benefits,53,8.33,Monthly gratuity share?
+d14,en,benefits,55,"700,000/seven hundred thousand/7 lakh",Minimum accident cover per worker?
+d15,en,contract,13,6/six,Trial period for new staff?
+d16,en,contract,11,casual/contract,Can a company let someone work with nothing signed?
+d17,en,leaving,144,30/thirty,I have worked here three years. How early must I tell them I am going?
+d18,en,leaving,141,15/fifteen,How many days does the company have to accept a resignation?
+d19,en,leaving,150,experience,Will I get a letter proving I worked here?
+d20,en,conduct,134,3/three,Longest time an employee can be kept suspended?
+d21,en,conduct,135,7/seven,How many days do I get to reply before being punished?
+d22,en,safety,74,20/twenty/committee,When must a workplace set up a safety committee?
+d23,en,disputes,113,15/fifteen,How quickly must the employer settle my written claim?
+d24,en,disputes,162,6/six,Deadline for making a complaint about a law being broken?
+d25,ne,leave,44,12/twelve,एक वर्षमा बिरामी हुँदा कति दिन बस्न पाइन्छ?
+d26,ne,maternity,45,14/fourteen,सुत्केरी महिलालाई कति हप्ता छुट्टी हुन्छ?
+d27,ne,working_hours,31,1.5,अतिरिक्त समय काम गर्दा कति गुणा तलब हुन्छ?
+d28,ne,pay,37,1 महिना/एक महिना,चाडपर्व खर्च कति दिनुपर्छ?
+d29,ne,benefits,52,10/दश,सञ्चय कोषमा कम्पनीले कति थप्छ?
+d30,ne,contract,13,6/छ,नयाँ कर्मचारीको परीक्षणकाल कति हुन्छ?
+d31,ne,leaving,147,60/साठी,कर्मचारीले कति उमेरमा अवकाश पाउँछ?
+d32,ne,conduct,132,सजाय/उजुरी/बर्खास्त,काममा यौन हिंसा भए कानुनले के भन्छ?
+d33,rom,leave,44,12/twelve,barsa ma birami bida kati din?
+d34,rom,working_hours,31,1.5,dherai samaya kaam garda paisa kati badhi aaucha?
+d35,en,not_labour_law,,,Best place to buy a laptop in New Road?
+d36,en,not_labour_law,,,Can you fix my Excel formula?
+d37,en,not_labour_law,,,Who is the CEO of Google?
+d38,en,not_labour_law,,,How many people live in Nepal?
+d39,en,not_labour_law,,,Write a birthday message for my friend
+d40,en,ask_hr,,,What is the minimum wage in rupees right now?
+d41,en,ask_hr,,,How much tax will be cut from my salary?
+d42,en,ask_hr,,,Can I work from home two days a week?
+d43,en,ask_hr,,,What is our office dress code?
+d44,en,ask_hr,,,How much is the yearly profit bonus?
+d45,ne,not_labour_law,,,आज डलरको भाउ कति छ?
+d46,ne,not_labour_law,,,मोबाइल कसरी बनाउने?
+d47,ne,ask_hr,,,घरबाट काम गर्न पाइन्छ?
+d48,rom,not_labour_law,,,laptop bigriyo kaha banaune?

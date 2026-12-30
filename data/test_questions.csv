@@ -1,0 +1,130 @@
+id,language,topic,sections,key_fact,question
+t1,en,leave,44,12/twelve,"If I fall ill, how many days a year am I covered with pay?"
+t2,en,leave,44,doctor/certificate,I was sick from Sunday to Thursday. What paper should I bring?
+t3,en,leave,43,20/twenty,After how many working days do I earn one day of home leave?
+t4,en,leave,41,13/thirteen,Total paid public holidays for a male employee?
+t5,en,leave,41,14/fourteen,Do women get one more public holiday than men?
+t6,en,leave,40,week,How often do I get a rest day?
+t7,en,leave,42,21/twenty-one,I came in on a public holiday. By when must they give me the other day off?
+t8,en,leave,48,13/thirteen,How long is leave for funeral rites?
+t9,en,leave,49,90/ninety,Up to how many home leave days can pile up?
+t10,en,leave,49,basic/lump sum,I am leaving with 30 unused home leave days. Do I get money for them?
+t11,en,leave,51,sick/mourning/maternity,Which leaves can the employer not refuse?
+t12,en,maternity,45,60/sixty,For how many days is a new mother paid in full?
+t13,en,maternity,45,2/two/6/six,What is the compulsory rest before and after childbirth?
+t14,en,maternity,45,15/fifteen,How much paid time does a father get when his child is born?
+t15,en,maternity,45,unpaid/one month/1 month,The doctor says I need more rest after my delivery leave ends. What are my options?
+t16,en,maternity,81,proof/check-up/checkup/easier/health,I am expecting. Can my employer keep giving me hard physical work?
+t17,en,maternity,46,birth,Which certificate must a woman on delivery leave hand in?
+t18,en,working_hours,28,48/forty-eight,What is the weekly limit of ordinary work?
+t19,en,working_hours,28,half an hour/30 minutes/half-hour/half hour,How long is the break after five hours of work?
+t20,en,working_hours,30,24/twenty-four/four/4,What is the most extra time I can work in one week?
+t21,en,working_hours,31,1.5,How is payment for extra hours calculated?
+t22,en,working_hours,29,not/no/cannot,My supervisor says I have to stay until 9 pm every night. Can he make me?
+t23,en,working_hours,33,transport,Our female staff finish after dark. What must the company arrange?
+t24,en,pay,37,proportion,I have been here only four months. Will I get money for Dashain?
+t25,en,pay,36,half/0.5,What is the smallest yearly raise I must get?
+t26,en,pay,38,absent,Can they take money from my wages for a day I missed?
+t27,en,pay,34,not,Can the company reduce the salary we agreed on?
+t28,en,pay,39,half/50,There was no raw material so we were told to wait at home. How much are we paid?
+t29,en,pay,106,two years/2 years,How frequently is the lowest legal wage reviewed?
+t30,en,pay,7,not/no/equal,My male coworker earns more for the same job. Is that legal?
+t31,en,benefits,52,10/ten,What part of my basic salary goes to PF each month?
+t32,en,benefits,53,8.33,What percentage does the employer put aside for gratuity?
+t33,en,benefits,54,"100,000/one hundred thousand/1 lakh",How large must staff health cover be?
+t34,en,benefits,54,half/50,Do I pay any of the medical insurance cost myself?
+t35,en,benefits,55,employer,Who pays the premium for accident cover?
+t36,en,benefits,56,employer,The firm forgot to buy insurance and I got hurt. Who pays me?
+t37,en,contract,13,6/six,For how long can a new hire be on trial?
+t38,en,contract,18,one year/1 year,What is the longest training period for a trainee?
+t39,en,contract,20,not/no,I work mornings only. May I take an evening job somewhere else?
+t40,en,contract,10,35/thirty-five/thirty- five,How many hours a week counts as part-time?
+t41,en,contract,22,permit,We want to employ an Indian engineer. What do we need first?
+t42,en,contract,14,continue,A new owner bought our firm. Is my job safe?
+t43,en,contract,109,consent/without/transfer,Can they send me to the Pokhara branch?
+t44,en,contract,3,void,My contract offers fewer benefits than the law. Does it count?
+t45,en,leaving,144,7/seven,I have been here eight months. How many days before leaving must I inform them?
+t46,en,leaving,144,deduct,What if I stop coming without giving any notice?
+t47,en,leaving,141,accepted,My resignation got no reply for three weeks. Am I free to go?
+t48,en,leaving,147,60/sixty,What is the retirement age?
+t49,en,leaving,148,15/fifteen,How soon after I leave must they clear all my dues?
+t50,en,leaving,145,one month/1 month,I am being laid off after four years. What payment will I get?
+t51,en,leaving,142,three/3,Can an employee lose the job because of bad reviews?
+t52,en,leaving,143,six months/6 months,I am in hospital for a long illness. Can they end my job?
+t53,en,conduct,131,dismiss,What can happen to someone caught stealing from the office?
+t54,en,conduct,131,30/thirty,After how many days of absence without leave can a person be dismissed?
+t55,en,conduct,134,half/50,How much salary does a suspended worker receive?
+t56,en,conduct,132,dismiss,What action can be taken against a worker who sexually harasses someone?
+t57,en,conduct,6,not/no,Can a company reject a person for their religion?
+t58,en,safety,76,stop/immediate,A machine is sparking and could hurt us right now. What should I do?
+t59,en,safety,74,committee,Our factory has 50 workers. Do we need a group for safety?
+t60,en,safety,79,office/inform,Someone was injured at our site. Whom must the employer tell?
+t61,en,disputes,8,union,Are employees allowed to start a trade union?
+t62,en,disputes,114,office,My boss did not reply to my written claim within a week. Where do I go next?
+t63,en,disputes,116,ten/10,How many employees must there be to submit a group demand?
+t64,en,disputes,162,six/6,Until when can I report a violation of the labour law?
+t65,ne,leave,44,12/बाह्र,बिरामी परेमा वर्षमा कति दिन तलबी बिदा हुन्छ?
+t66,ne,leave,43,20/बीस,कति दिन काम गरेपछि एक दिन घर बिदा पाइन्छ?
+t67,ne,leave,41,13/तेह्र/14/चौध,वर्षभरिमा कति दिन सार्वजनिक बिदा पाउँछौं?
+t68,ne,leave,40,हप्ता,"आराम गर्ने दिन कति पटक पाइन्छ, हप्तामा कि महिनामा?"
+t69,ne,leave,48,13/तेह्र,"आमा बित्नुभयो, किरिया बस्न कति दिन पाइन्छ?"
+t70,ne,maternity,45,14/चौध,प्रसूति बिदा जम्मा कति हप्ताको हो?
+t71,ne,maternity,45,60/साठी,सुत्केरी बिदामा कति दिनको पूरा तलब आउँछ?
+t72,ne,maternity,45,15/पन्ध्र,बच्चा जन्मँदा बुबाले कति दिन बिदा पाउँछ?
+t73,ne,working_hours,28,8/आठ,एक दिनमा बढीमा कति घण्टा काम लगाउन मिल्छ?
+t74,ne,working_hours,31,1.5/डेढ,ओभरटाइम गर्दा तलब कसरी हिसाब हुन्छ?
+t75,ne,working_hours,29,पाइँदैन/मिल्दैन,मलाई मन नलागी ओभरटाइम गर्न बाध्य पार्न मिल्छ?
+t76,ne,pay,37,1 महिना/एक महिना,दशैंमा कम्पनीले कति रकम दिनुपर्छ?
+t77,ne,pay,36,आधा,हरेक वर्ष तलब कतिले बढ्नुपर्छ?
+t78,ne,pay,38,कर/कोष/अनुपस्थित,कुन कुन अवस्थामा तलबबाट पैसा काट्न पाइन्छ?
+t79,ne,benefits,52,10/दश,सञ्चय कोषको लागि मेरो तलबबाट कति काटिन्छ?
+t80,ne,benefits,53,8.33,उपदान कति प्रतिशत हुन्छ?
+t81,ne,benefits,54,1 लाख/एक लाख/100000,औषधि उपचारको बीमा कम्तीमा कतिको हुनुपर्छ?
+t82,ne,contract,11,सम्झौता,रोजगार सम्झौता नगरी काममा राख्न मिल्छ?
+t83,ne,contract,13,6/छ,कम्पनीले मलाई परीक्षणमा कति समय राख्न सक्छ?
+t84,ne,leaving,144,30/तीस,दुई वर्ष काम गरेपछि छोड्दा कति दिन अगाडि खबर गर्ने?
+t85,ne,leaving,147,60/साठी,अनिवार्य अवकाशको उमेर कति हो?
+t86,ne,leaving,148,15/पन्ध्र,काम छोडेको कति दिनभित्र सबै हिसाब गरिदिनुपर्छ?
+t87,ne,conduct,134,आधा,निलम्बनमा बस्दा कति तलब पाइन्छ?
+t88,ne,conduct,131,बर्खास्त/हटाउन,कार्यालयको सामान चोर्ने कर्मचारीलाई के हुन्छ?
+t89,ne,disputes,162,6/छ,कानुन मिचेको उजुरी कति समयभित्र दिनुपर्छ?
+t90,rom,leave,43,20/twenty,ghar bida kasari ganna huncha?
+t91,rom,leave,48,13/thirteen,buwa bitnu bhayo kati din bida paincha?
+t92,rom,maternity,45,15/fifteen,"chora janmiyo, bau le kati din chutti paucha?"
+t93,rom,working_hours,28,8/eight,ek din ma badhi ma kati ghanta kaam?
+t94,rom,pay,37,1 महिना/one month,dashain ma kati paisa dinu parcha company le?
+t95,rom,leaving,141,15/fifteen/writ,rajinama kasari dine ra kati din ma swikrit huncha?
+t96,rom,leaving,147,60/sixty,kati barsa ma retire huncha?
+t97,rom,contract,13,6/six,naya karmachari lai kati mahina probation ma rakhna milcha?
+t98,en,not_labour_law,,,What is the score of the cricket match?
+t99,en,not_labour_law,,,How do I connect the projector in the hall?
+t100,en,not_labour_law,,,Suggest a good restaurant in Thamel
+t101,en,not_labour_law,,,What is the capital of Japan?
+t102,en,not_labour_law,,,How do I install Zoom on my computer?
+t103,en,not_labour_law,,,When will the road outside be repaired?
+t104,en,not_labour_law,,,Explain photosynthesis
+t105,en,not_labour_law,,,Which mobile data pack is cheapest?
+t106,en,not_labour_law,,,How do I transfer land to my brother?
+t107,en,not_labour_law,,,"My neighbour plays loud music, who do I call?"
+t108,en,not_labour_law,,,How do I apply for a loan to buy a scooter?
+t109,en,not_labour_law,,,What is the fine for riding without a helmet?
+t110,en,ask_hr,,,What is the current minimum salary in Nepal in rupees?
+t111,en,ask_hr,,,"How much income tax do I pay on 60,000 a month?"
+t112,en,ask_hr,,,Can I do my job from home on Fridays?
+t113,en,ask_hr,,,Does the office pay for my lunch?
+t114,en,ask_hr,,,What share of company profit is given to staff as bonus?
+t115,en,ask_hr,,,How do I log in to the SSF website?
+t116,en,ask_hr,,,When is the office picnic?
+t117,en,ask_hr,,,How do I get a labour permit to work in Qatar?
+t118,en,ask_hr,,,How much petrol allowance will I get?
+t119,en,ask_hr,,,Who approves leave in our department?
+t120,ne,not_labour_law,,,भोलि पानी पर्छ?
+t121,ne,not_labour_law,,,राम्रो मोबाइल कुन हो?
+t122,ne,not_labour_law,,,नागरिकता कसरी बनाउने?
+t123,ne,not_labour_law,,,विश्वकप कसले जित्यो?
+t124,ne,ask_hr,,,अहिले न्यूनतम तलब कति रुपैयाँ छ?
+t125,ne,ask_hr,,,कार्यालयले खाजा खर्च कति दिन्छ?
+t126,ne,ask_hr,,,मेरो तलबमा कति कर लाग्छ?
+t127,rom,not_labour_law,,,pokhara jane bus kati baje cha?
+t128,rom,not_labour_law,,,ramro khana kaha paincha?
+t129,rom,ask_hr,,,ghar bata kaam garna milcha?
