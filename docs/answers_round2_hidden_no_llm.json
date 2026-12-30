@@ -1,0 +1,22 @@
+{
+ "llm": false,
+ "questions": 40,
+ "can_answer": 36,
+ "should_not_answer": 4,
+ "right_answer_pct": 55.6,
+ "correct_refusal_pct": 100.0,
+ "when_it_answers_right_pct": 83.3,
+ "llm_answers_blocked_for_made_up_numbers": 0,
+ "counts": {
+  "should not answer: correctly not answered": 4,
+  "can answer: sent to HR": 11,
+  "can answer: wrong section": 4,
+  "can answer: right": 20,
+  "can answer: wrongly refused": 1
+ },
+ "right_by_language": {
+  "en": "19/32",
+  "ne": "1/4",
+  "rom": "0/0"
+ }
+}

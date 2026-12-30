@@ -1,0 +1,86 @@
+{
+ "questions": 97,
+ "results": {
+  "keyword, law text only": {
+   "right_first": 19.6,
+   "in_top_3": 30.9,
+   "right_first_by_language": {
+    "en": "19/64",
+    "ne": "0/25",
+    "rom": "0/8"
+   }
+  },
+  "meaning, law text only": {
+   "right_first": 54.6,
+   "in_top_3": 74.2,
+   "right_first_by_language": {
+    "en": "42/64",
+    "ne": "10/25",
+    "rom": "1/8"
+   }
+  },
+  "both, law text only": {
+   "right_first": 63.9,
+   "in_top_3": 86.6,
+   "right_first_by_language": {
+    "en": "45/64",
+    "ne": "13/25",
+    "rom": "4/8"
+   }
+  },
+  "keyword, law + notes": {
+   "right_first": 49.5,
+   "in_top_3": 69.1,
+   "right_first_by_language": {
+    "en": "30/64",
+    "ne": "15/25",
+    "rom": "3/8"
+   }
+  },
+  "meaning, law + notes": {
+   "right_first": 66.0,
+   "in_top_3": 86.6,
+   "right_first_by_language": {
+    "en": "44/64",
+    "ne": "19/25",
+    "rom": "1/8"
+   }
+  },
+  "both, law + notes": {
+   "right_first": 78.4,
+   "in_top_3": 95.9,
+   "right_first_by_language": {
+    "en": "51/64",
+    "ne": "21/25",
+    "rom": "4/8"
+   }
+  },
+  "keyword, law + notes + past questions": {
+   "right_first": 60.8,
+   "in_top_3": 78.4,
+   "right_first_by_language": {
+    "en": "34/64",
+    "ne": "19/25",
+    "rom": "6/8"
+   }
+  },
+  "meaning, law + notes + past questions": {
+   "right_first": 74.2,
+   "in_top_3": 93.8,
+   "right_first_by_language": {
+    "en": "50/64",
+    "ne": "17/25",
+    "rom": "5/8"
+   }
+  },
+  "both, law + notes + past questions": {
+   "right_first": 82.5,
+   "in_top_3": 99.0,
+   "right_first_by_language": {
+    "en": "54/64",
+    "ne": "20/25",
+    "rom": "6/8"
+   }
+  }
+ }
+}

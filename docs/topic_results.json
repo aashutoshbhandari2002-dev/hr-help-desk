@@ -1,69 +1,69 @@
 {
- "train_questions": 412,
+ "train_questions": 428,
  "test_questions": 129,
- "chosen": "meaning vectors, alpha=10",
+ "chosen": "meaning vectors, alpha=3",
  "models": {
   "always the biggest topic": {
-   "cv_macro_f1": 0.019,
+   "cv_macro_f1": 0.018,
    "accuracy": 0.109,
    "macro_f1": 0.016
   },
   "keyword counts (TF-IDF)": {
-   "cv_macro_f1": 0.387,
-   "accuracy": 0.558,
-   "macro_f1": 0.57
+   "cv_macro_f1": 0.403,
+   "accuracy": 0.566,
+   "macro_f1": 0.56
   },
   "letter groups (TF-IDF)": {
-   "cv_macro_f1": 0.499,
-   "accuracy": 0.659,
-   "macro_f1": 0.673
+   "cv_macro_f1": 0.505,
+   "accuracy": 0.674,
+   "macro_f1": 0.685
   },
   "meaning vectors, alpha=100": {
-   "cv_macro_f1": 0.708,
+   "cv_macro_f1": 0.692,
    "accuracy": 0.86,
-   "macro_f1": 0.875
+   "macro_f1": 0.863
   },
   "meaning vectors, alpha=30": {
-   "cv_macro_f1": 0.714,
+   "cv_macro_f1": 0.703,
    "accuracy": 0.868,
-   "macro_f1": 0.879
+   "macro_f1": 0.872
   },
   "meaning vectors, alpha=10": {
    "cv_macro_f1": 0.717,
    "accuracy": 0.868,
-   "macro_f1": 0.873
+   "macro_f1": 0.879
   },
   "meaning vectors, alpha=3": {
-   "cv_macro_f1": 0.71,
+   "cv_macro_f1": 0.721,
    "accuracy": 0.868,
-   "macro_f1": 0.871
+   "macro_f1": 0.879
   }
  },
  "chosen_by_language": {
   "en": {
-   "accuracy": 0.837,
-   "macro_f1": 0.842
+   "accuracy": 0.849,
+   "macro_f1": 0.862
   },
   "ne": {
    "accuracy": 0.969,
    "macro_f1": 0.974
   },
   "rom": {
-   "accuracy": 0.818,
-   "macro_f1": 0.683
+   "accuracy": 0.727,
+   "macro_f1": 0.533
   }
  },
  "per_topic": {
   "ask_hr": {
-   "precision": 0.8,
+   "precision": 0.75,
    "recall": 0.8571428571428571,
-   "f1-score": 0.8275862068965517,
+   "f1-score": 0.8,
    "support": 14.0
   },
   "benefits": {
    "precision": 1.0,
-   "recall": 1.0,
-   "f1-score": 1.0,
+   "recall": 0.8888888888888888,
+   "f1-score": 0.9411764705882353,
    "support": 9.0
   },
   "conduct": {
@@ -73,15 +73,15 @@
    "support": 7.0
   },
   "contract": {
-   "precision": 0.875,
-   "recall": 0.6363636363636364,
-   "f1-score": 0.7368421052631579,
+   "precision": 0.8,
+   "recall": 0.7272727272727273,
+   "f1-score": 0.7619047619047619,
    "support": 11.0
   },
   "disputes": {
-   "precision": 0.8333333333333334,
+   "precision": 1.0,
    "recall": 1.0,
-   "f1-score": 0.9090909090909091,
+   "f1-score": 1.0,
    "support": 5.0
   },
   "leave": {
@@ -91,15 +91,15 @@
    "support": 18.0
   },
   "leaving": {
-   "precision": 1.0,
-   "recall": 0.6923076923076923,
-   "f1-score": 0.8181818181818182,
+   "precision": 0.9090909090909091,
+   "recall": 0.7692307692307693,
+   "f1-score": 0.8333333333333334,
    "support": 13.0
   },
   "maternity": {
    "precision": 1.0,
-   "recall": 0.8,
-   "f1-score": 0.8888888888888888,
+   "recall": 0.9,
+   "f1-score": 0.9473684210526315,
    "support": 10.0
   },
   "not_labour_law": {
@@ -109,9 +109,9 @@
    "support": 18.0
   },
   "pay": {
-   "precision": 0.9,
-   "recall": 0.8181818181818182,
-   "f1-score": 0.8571428571428571,
+   "precision": 1.0,
+   "recall": 0.6363636363636364,
+   "f1-score": 0.7777777777777778,
    "support": 11.0
   },
   "safety": {
@@ -121,22 +121,22 @@
    "support": 3.0
   },
   "working_hours": {
-   "precision": 0.8333333333333334,
+   "precision": 0.9090909090909091,
    "recall": 1.0,
-   "f1-score": 0.9090909090909091,
+   "f1-score": 0.9523809523809523,
    "support": 10.0
   },
   "accuracy": 0.8682170542635659,
   "macro avg": {
-   "precision": 0.8877369281045753,
-   "recall": 0.8791689791689792,
-   "f1-score": 0.8732115409488473,
+   "precision": 0.8982798573975043,
+   "recall": 0.8770775520775521,
+   "f1-score": 0.8788047094890642,
    "support": 129.0
   },
   "weighted avg": {
-   "precision": 0.8866370269037848,
+   "precision": 0.8865137006176678,
    "recall": 0.8682170542635659,
-   "f1-score": 0.8669886432294915,
+   "f1-score": 0.8682000044297796,
    "support": 129.0
   }
  },
@@ -170,8 +170,8 @@
    0
   ],
   [
-   0,
-   9,
+   1,
+   8,
    0,
    0,
    0,
@@ -201,7 +201,7 @@
    1,
    0,
    0,
-   7,
+   8,
    0,
    0,
    0,
@@ -209,7 +209,7 @@
    1,
    0,
    0,
-   2
+   1
   ],
   [
    0,
@@ -245,8 +245,8 @@
    0,
    0,
    0,
-   4,
-   9,
+   3,
+   10,
    0,
    0,
    0,
@@ -261,9 +261,9 @@
    0,
    1,
    0,
-   8,
+   9,
    0,
-   1,
+   0,
    0,
    0
   ],
@@ -285,13 +285,13 @@
    1,
    0,
    0,
+   1,
    0,
+   1,
    1,
    0,
    0,
-   0,
-   0,
-   9,
+   7,
    0,
    0
   ],

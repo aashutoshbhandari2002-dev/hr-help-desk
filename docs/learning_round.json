@@ -1,0 +1,21 @@
+{
+ "questions": 40,
+ "right_section_first_pct": {
+  "before": 63.9,
+  "after": 77.8
+ },
+ "before": {
+  "should not answer: correctly not answered": 4,
+  "can answer: right": 23,
+  "can answer: wrong section": 11,
+  "can answer: sent to HR": 1,
+  "can answer: wrongly refused": 1
+ },
+ "after": {
+  "should not answer: correctly not answered": 4,
+  "can answer: sent to HR": 11,
+  "can answer: wrong section": 4,
+  "can answer: right": 20,
+  "can answer: wrongly refused": 1
+ }
+}
