@@ -172,7 +172,7 @@ These numbers are without the language model, so they show only search and the t
 
 **What went wrong.** The app could not start at first, because another project on my laptop was already using port 8000. The port is now a setting in `.env`.
 
-GitHub Actions has not run yet. It runs for the first time when the code goes to GitHub.
+GitHub Actions passed on the first push. It ran the tests with PostgreSQL and built the Docker image.
 
 ## Limits
 
