@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from helpdesk.config import DATA, MODELS  # noqa: E402
 from helpdesk.embedder import Embedder  # noqa: E402
-from helpdesk.engine import HelpDesk, made_up_numbers, numbers_in  # noqa: E402
+from helpdesk.engine import HelpDesk, made_up_numbers, numbers_in, plain_digits  # noqa: E402
 from helpdesk.language import to_search_text  # noqa: E402
-from helpdesk.llm import RULES, make_llm  # noqa: E402
+from helpdesk.llm import make_llm, make_prompt  # noqa: E402
 from helpdesk.search import LawSearch  # noqa: E402
 from helpdesk.topics import TopicModel  # noqa: E402
 
@@ -32,7 +32,7 @@ def has_fact(answer, facts):
         if fact.replace(",", "").replace(".", "").isdigit():
             if fact.replace(",", "") in numbers_in(answer):
                 return True
-        elif fact.lower() in answer.lower():
+        elif plain_digits(fact.lower()) in plain_digits(answer.lower()):
             return True
     return False
 
@@ -47,8 +47,10 @@ def test_search(rows):
     texts = [to_search_text(r["question"]) for r in rows]
     vectors = embedder.questions(texts)
     results = {}
-    for notes in (False, True):
-        search = LawSearch(embedder, with_notes=notes)
+    texts_used = {"law text only": (False, False), "law + notes": (True, False),
+                  "law + notes + past questions": (True, True)}
+    for used, (notes, questions) in texts_used.items():
+        search = LawSearch(embedder, with_notes=notes, with_questions=questions)
         for how in ("keyword", "meaning", "both"):
             first, third, by_language = 0, 0, Counter()
             for r, text, vector in zip(rows, texts, vectors):
@@ -57,7 +59,7 @@ def test_search(rows):
                 first += found[0] == right
                 third += right in found[:3]
                 by_language[r["language"]] += found[0] == right
-            name = f"{how}, {'law + plain notes' if notes else 'law text only'}"
+            name = f"{how}, {used}"
             results[name] = {"right_first": share(first, len(rows)), "in_top_3": share(third, len(rows)),
                              "right_first_by_language": {
                                  k: f"{by_language[k]}/{sum(r['language'] == k for r in rows)}"
@@ -77,7 +79,7 @@ def test_answers(rows):
         cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
 
         def spy(question, law, update=""):
-            key = f"{RULES}|{question}|{law}|{update}"
+            key = json.dumps(make_prompt(question, law, update), ensure_ascii=False)
             if key not in cache:
                 cache[key] = write(question, law, update)
                 cache_file.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HR help desk</title>
+<title>HR Help Desk</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header><strong>HR Help Desk</strong><a href="/hr">HR team page</a></header>
+<header><span>Labour Act 2017 (2074)</span><a href="/hr">HR team page</a></header>
 <main>
-  <h1>Ask about your rights at work</h1>
-  <p class="soft">Leave, overtime, pay, notice, maternity and more. Ask in English or नेपाली. Answers come from Nepal's Labour Act 2017 (2074).</p>
+  <h1>HR Help Desk</h1>
+  <p class="big">Answers staff questions from Nepal's labour law</p>
+  <p class="soft">Leave, overtime, pay, notice, maternity and more. Ask in English or नेपाली.</p>
   <form class="ask" id="form">
     <label for="question"><b>Your question</b></label>
     <textarea id="question" rows="2" maxlength="500" minlength="3" required placeholder="How many sick days do I get in a year?"></textarea>
@@ -23,6 +24,7 @@
     <div>
       <h2 id="title"></h2>
       <p class="big" id="text"></p>
+      <p id="note"></p>
       <div class="note" id="update" hidden></div>
       <p id="ticket" hidden></p>
       <details id="lawbox" hidden><summary>Read the law text</summary><p class="law" id="law"></p></details>
@@ -68,6 +70,7 @@ function show(a) {
   $("number").textContent = ok ? a.section : "?";
   $("title").textContent = a.section_title;
   $("text").textContent = a.text;
+  $("note").textContent = a.note ? "In plain words, this section says: " + a.note : "";
   $("update").hidden = !a.update;
   $("update").textContent = a.update ? "Changed or corrected since this translation: " + a.update : "";
   $("lawbox").hidden = !ok;

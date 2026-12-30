@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HR team page</title>
+<title>HR Help Desk: team page</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -43,7 +43,7 @@ async function showStats() {
   $("head").textContent = s.waiting === 1 ? "1 question is waiting for you" : `${s.waiting} questions are waiting for you`;
   const items = [["Asked", s.questions], ["Answered from the law", s.answered], ["Not sure, sent to HR", s.sent_to_hr],
     ["Not about work", s.off_topic], ["Said it helped", `${s.helpful}/${s.helpful + s.not_helpful}`],
-    ["Seconds per answer", (s.average_ms / 1000).toFixed(1)]];
+    ["Seconds per answer", (s.average_ms / 1000).toFixed(2)]];
   $("stats").replaceChildren(...items.map(([k, v]) => {
     const d = make("div", "");
     d.append(make("b", v), make("span", k, "small"));
@@ -67,14 +67,17 @@ function card(t) {
   if (t.reply) { d.append(make("p", "Reply: " + t.reply)); return d; }
   const box = make("textarea", ""), send = make("button", "Send reply", "main");
   box.rows = 2; box.id = "reply-" + t.id; box.setAttribute("aria-label", "Reply to: " + t.question);
-  send.style.marginTop = "8px";
   send.onclick = async () => {
     if (box.value.trim().length < 2) { box.focus(); return; }
     send.disabled = true;
-    await api(`/api/hr/tickets/${t.id}/reply`, {reply: box.value});
+    await api(`/api/hr/tickets/${t.id}/reply`, {reply: box.value, right_section: sec.value === "" ? null : Number(sec.value)});
     load();
   };
-  d.append(box, send);
+  const row = make("div", "", "row"), label = make("label", "Right section, 0 if the law has no answer (optional) ", "small"), sec = make("input", "");
+  sec.type = "number"; sec.min = 0; sec.max = 183; sec.id = "section-" + t.id;
+  label.append(sec);
+  row.append(send, label);
+  d.append(box, row);
   return d;
 }
 async function load() {

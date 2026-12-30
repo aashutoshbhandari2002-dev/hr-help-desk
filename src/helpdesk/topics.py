@@ -13,6 +13,24 @@ CHAPTERS = {
 }
 
 
+def topic_of(section, chapter):
+    """The topic of a section. Section 0 means only HR can answer."""
+    if not section:
+        return "ask_hr"
+    if section in (45, 46, 47, 81):
+        return "maternity"
+    if section in (3, 9):
+        return "contract"
+    if section in (4, 5, 6, 7):
+        return "pay" if section == 7 else "conduct"
+    if section == 8:
+        return "disputes"
+    for topic, chapters in CHAPTERS.items():
+        if chapter in chapters:
+            return topic
+    return "contract"
+
+
 class TopicModel:
     def __init__(self, path=TOPIC_MODEL):
         data = json.loads(path.read_text())

@@ -9,7 +9,7 @@ from .language import detect, to_search_text
 
 # below this score we do not trust the search and ask a human
 # picked with the dev questions
-MIN_SCORE = 0.87
+MIN_SCORE = 0.90
 
 TEXT = {
     "off_topic": {
@@ -42,6 +42,7 @@ class Answer:
     section_title: str = ""
     section_text: str = ""
     update: str = ""
+    note: str = ""           # plain note, shown under an llm answer
     written_by: str = ""     # llm, note or law
     related: list = field(default_factory=list)
     reason: str = ""
@@ -51,8 +52,12 @@ class Answer:
         return asdict(self)
 
 
+def plain_digits(text):
+    return text.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+
+
 def numbers_in(text):
-    text = text.lower().replace(",", "").translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    text = plain_digits(text.lower().replace(",", ""))
     found = set(re.findall(r"\d+(?:\.\d+)?", text))
     for w in re.findall(r"[a-z]+(?:-[a-z]+)?", text):
         for part in (w, *w.split("-")):
@@ -73,15 +78,13 @@ class HelpDesk:
         self.embedder, self.topics, self.search, self.llm = embedder, topics, search, llm
 
     def law_for_llm(self, number, vector):
-        """The plain note plus the two closest parts of the section."""
+        """The plain note, then the two closest parts of the section."""
         s = self.search.sections[number]
         where = np.flatnonzero(self.search.numbers == number)
-        parts = [self.search.chunks[i][1] for i in where]
-        keep = [i for i, p in enumerate(parts)
-                if p not in (s["nepali"], s["english"]) and not (s["update"] and s["update"]["note"] in p)]
-        scores = self.search.store.scores(vector)[where]
-        keep = sorted(sorted(keep, key=lambda i: -scores[i])[:2])
-        return "\n".join(filter(None, [s["english"], *(parts[i] for i in keep)]))
+        where = [i for i in where if self.search.chunks[i].kind == "law"]
+        scores = self.search.store.scores(vector)
+        closest = sorted(sorted(where, key=lambda i: -scores[i])[:2])
+        return "\n".join(filter(None, [s["english"], *(self.search.chunks[i].text for i in closest)]))
 
     def ask(self, question):
         start = time.perf_counter()
@@ -117,8 +120,9 @@ class HelpDesk:
         words, writer = self._write(question, show, number, s, update, vector)
         if words is None:
             return stop("hr", "the section found does not answer this", score, related=related)
+        note = s["nepali" if show == "ne" else "english"]
         return Answer("answered", language, words, topic, round(score, 3), number, s["title"],
-                      s["text"], update, writer, related)
+                      s["text"], update, note if writer == "llm" else "", writer, related)
 
     def _write(self, question, show, number, s, update, vector):
         if show == "ne":
@@ -128,6 +132,8 @@ class HelpDesk:
             return TEXT["no_note"]["ne"], "law"
         if self.llm:
             law = self.law_for_llm(number, vector)
+            if not (s["update"] and s["update"]["changes_answer"]):
+                update = ""
             words = self.llm.write(question, law, update)
             if words and "NOT FOUND" in words.upper():
                 return None, ""

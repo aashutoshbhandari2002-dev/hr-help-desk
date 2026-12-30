@@ -1,0 +1,41 @@
+id,language,topic,sections,key_fact,question
+s1,ne,contract,14,कायम,"कम्पनीको मालिक फेरियो, हाम्रो जागिर रहन्छ?"
+s2,en,leave,44,certificate/doctor,My stomach was bad for five days. Do I have to show something from the hospital?
+s3,en,leaving,148,15/fifteen,I left last month and still have not got my final money. What is the rule?
+s4,en,benefits,55,"700,000/seven hundred thousand",How much insurance is there if I have an accident?
+s5,ne,ask_hr,,,मेरो बैंक खाता कसरी परिवर्तन गर्ने?
+s6,ne,leave,49,90,घर बिदा कति दिनसम्म जम्मा गर्न मिल्छ?
+s7,en,benefits,52,10/ten,How much does my employer add to my provident fund?
+s8,en,contract,18,one year/1 year,How long can they keep me as a trainee?
+s9,en,working_hours,29,not/no/cannot,Can they punish me if I refuse to stay after office time?
+s10,en,conduct,131,30/thirty,A staff member has been missing for six weeks. Can we dismiss them?
+s11,en,pay,38,damage/loss,I dropped a company phone and it broke. Can they take the cost from my pay?
+s12,en,disputes,162,6/six,Is there a last date for reporting my employer?
+s13,en,benefits,57,fund,We already pay into SSF. Do we still need to buy medical insurance?
+s14,ne,working_hours,30,24/4,ओभरटाइमको सीमा कति हो?
+s15,en,not_labour_law,,,How do I grow tomatoes on my roof?
+s16,en,contract,22,permit,Can my friend from Bangladesh work in our office?
+s17,en,working_hours,32,contract,Who sets my start time in the morning?
+s18,en,ask_hr,,,Can I join the meeting online from home?
+s19,en,maternity,45,14/fourteen,How long can I be away after having a baby?
+s20,en,maternity,81,health,I am six months pregnant and lift boxes all day. What does the law say?
+s21,en,benefits,53,8.33,What is gratuity worth each month?
+s22,en,pay,35,month,My employer wants to pay salary once in three months. Is that allowed?
+s23,en,working_hours,28,half/30,When do I get to rest during the day?
+s24,en,contract,13,6/six,How many months am I on probation?
+s25,en,conduct,131,warning/reprimand,What is the penalty for being late again and again?
+s26,en,leave,44,12/twelve,How much paid time do I have for being unwell?
+s27,en,leaving,147,60/sixty,How old must I be to retire?
+s28,en,leaving,150,experience/certificate,Can I ask for a paper that shows how long I worked here?
+s29,en,pay,37,month,What do we get paid for Tihar or Dashain?
+s30,en,working_hours,30,4/four/24/twenty-four,Is there a cap on extra hours?
+s31,en,leaving,139,reason,Can they let me go without telling me why?
+s32,en,pay,36,half,I finished one year here. Does my pay go up?
+s33,en,ask_hr,,,How much tax do I save if I have life insurance?
+s34,en,not_labour_law,,,How do I learn guitar?
+s35,ne,leaving,145,महिना,कर्मचारी घटाउँदा क्षतिपूर्ति कति दिनुपर्छ?
+s36,en,leaving,145,month,The company is letting ten people go. What do they have to pay us?
+s37,ne,not_labour_law,,,आज कुन वार हो?
+s38,en,not_labour_law,,,Which phone has the best camera?
+s39,en,safety,82,treatment,I lost my hearing because of factory noise. Who pays the hospital?
+s40,en,contract,11,contract,My boss never gave me any paper to sign. Is that allowed?

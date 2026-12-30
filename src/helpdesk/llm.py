@@ -9,11 +9,28 @@ from .config import LLM_TIMEOUT, LLM_URL
 log = logging.getLogger("helpdesk")
 
 RULES = (
-    "You help office staff in Nepal. Answer the question using only the LAW given. "
-    "Use one or two short, simple sentences. Copy numbers exactly. "
-    "A line that starts with NEWEST is a change to the law, so use it and ignore the old text. "
-    "If the LAW does not answer the question, reply only: NOT FOUND"
+    "You help office staff in Nepal. Answer the question from the LAW text only, "
+    "in one short, simple sentence. Copy numbers exactly. "
+    "If the LAW text is about something else, reply NOT FOUND."
 )
+
+# two examples work better than long rules for such a small model
+EXAMPLES = [
+    ("LAW:\nWorkers who travel for the office get a daily travel allowance of 700 rupees. "
+     "The claim must be made in 5 days.\n\nQUESTION: How soon do I ask for my trip money?",
+     "You must claim your travel allowance within 5 days."),
+    ("LAW:\nWorkers who travel for the office get a daily travel allowance of 700 rupees. "
+     "The claim must be made in 5 days.\n\nQUESTION: Can I bring my dog to the office?",
+     "NOT FOUND"),
+]
+
+
+def make_prompt(question, law, update=""):
+    messages = [{"role": "system", "content": RULES}]
+    for asked, answered in EXAMPLES:
+        messages += [{"role": "user", "content": asked}, {"role": "assistant", "content": answered}]
+    text = f"LAW:\n{update}\n{law}" if update else f"LAW:\n{law}"
+    return messages + [{"role": "user", "content": f"{text}\n\nQUESTION: {question}"}]
 
 
 class LocalLLM:
@@ -23,11 +40,9 @@ class LocalLLM:
         self.url = url.rstrip("/")
 
     def write(self, question, law, update=""):
-        text = "LAW:\n" + (f"NEWEST: {update}\n" if update else "") + law + "\n"
-        text += f"\nQUESTION: {question}"
         body = {
-            "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": text}],
-            "temperature": 0, "max_tokens": 120,
+            "messages": make_prompt(question, law, update),
+            "temperature": 0, "max_tokens": 80,
             "chat_template_kwargs": {"enable_thinking": False},
         }
         try:

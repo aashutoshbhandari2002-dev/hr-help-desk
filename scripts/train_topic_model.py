@@ -27,7 +27,8 @@ def scores(true, guess):
 
 
 def main():
-    train = pd.read_csv(DATA / "topic_train.csv")
+    train = pd.concat([pd.read_csv(DATA / "topic_train.csv"),
+                       pd.read_csv(DATA / "hr_corrections.csv")], ignore_index=True)
     # the test list is only used here at the very end, never for choosing
     test = pd.read_csv(DATA / "test_questions.csv")
     assert not set(train.question.str.lower()) & set(test.question.str.lower())

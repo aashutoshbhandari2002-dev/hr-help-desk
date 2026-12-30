@@ -40,3 +40,5 @@ footer{border-top:1px solid var(--line);padding:18px max(5vw,16px) 32px;font-siz
 [hidden]{display:none!important}
 @media(max-width:760px){#answer,.two{grid-template-columns:minmax(0,1fr)}}
 [aria-pressed=true]{background:var(--ink);color:#fff}[aria-pressed=true]:hover{background:var(--ink)}
+input{width:88px;min-height:44px;padding:6px 10px;border:1px solid var(--ink);border-radius:2px}
+.ticket .row{margin-top:8px}

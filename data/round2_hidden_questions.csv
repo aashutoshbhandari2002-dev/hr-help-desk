@@ -1,0 +1,41 @@
+id,language,topic,sections,key_fact,question
+h1,en,not_labour_law,,,What time does the bank close?
+h2,en,pay,39,half,The plant is shut for a week because of no electricity. Do we get money?
+h3,en,working_hours,31,1.5,I stayed three hours late. How is that paid?
+h4,en,ask_hr,,,Do we get free tea in the office?
+h5,ne,leave,44,12,बिरामी भएको बेला तलब काटिन्छ कि बिदा पाइन्छ?
+h6,en,leave,43,20/twenty,How do I build up home leave?
+h7,ne,leaving,141,15,मेरो राजीनामा स्वीकार गरेनन् भने के हुन्छ?
+h8,en,conduct,135,7/seven,Do I get a chance to defend myself first?
+h9,en,pay,34,not,My boss says everyone's salary will be cut by ten percent. Can he do that?
+h10,en,disputes,113,15/fifteen/writ,I have a problem with my pay. How do I raise it formally?
+h11,en,disputes,8,union,Can staff join a union?
+h12,en,disputes,121,30/thirty,How much warning must workers give before a strike?
+h13,en,contract,109,consent/transfer,I do not want to move to the Butwal office. Can they send me anyway?
+h14,en,safety,69,employer,Who has to give us masks and gloves?
+h15,en,leaving,144,30/thirty,I want to leave after two years. How early should I tell them?
+h16,en,working_hours,28,8/eight/48/forty-eight,How long is a full working day?
+h17,en,ask_hr,,,What was the minimum wage last year in rupees?
+h18,en,contract,14,keep/continue,Our company is merging with another one. What happens to us?
+h19,en,conduct,132,dismissal/dismiss/complaint/banned,A senior sends me dirty messages. What does the law say?
+h20,en,leave,41,13/thirteen,How many festival and national days off are there in a year?
+h21,en,ask_hr,,,How do I update my bank account for salary?
+h22,en,contract,10,35/thirty-five,When is a job called part-time?
+h23,en,leave,42,21/twenty-one,The office called me in on my day off. What do I get back?
+h24,en,benefits,54,"100,000/hundred thousand",What health insurance must the office give me?
+h25,en,leave,51,refuse/facility/rights,Can they turn down my holiday request during busy season?
+h26,en,conduct,6,not/discriminat,They did not hire me because I am from another caste. Is this legal?
+h27,en,safety,76,stop,The wall next to my desk is about to fall. Can I leave my work?
+h28,en,maternity,45,15/fifteen,My wife just had our son. Can I take paid days off?
+h29,en,leave,40,week,Do I get one free day each week?
+h30,en,pay,7,equal/not,Do women have to be paid as much as men?
+h31,ne,pay,35,महिना,तलब कति समयको फरकमा दिनुपर्छ?
+h32,en,leave,49,90/ninety,What is the limit for storing home leave?
+h33,en,leaving,143,six/6/hospital,I have been sick for two months. Can they remove me?
+h34,en,maternity,45,60/sixty,Will I get my whole salary while I am home with my newborn?
+h35,ne,conduct,135,7,स्पष्टीकरण दिन कति दिन पाइन्छ?
+h36,en,leave,50,year,From which month is the leave year counted?
+h37,en,leave,48,13/thirteen,My mother passed away yesterday. How many days can I be away?
+h38,en,conduct,134,half,I have been suspended. Will I still get my salary?
+h39,en,working_hours,33,transport,I am a woman and my shift ends at 10 pm. How do I get home?
+h40,en,leaving,141,15/fifteen,My manager will not accept my resignation letter. What now?

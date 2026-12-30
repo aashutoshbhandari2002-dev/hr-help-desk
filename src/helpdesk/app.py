@@ -50,6 +50,7 @@ class Feedback(BaseModel):
 
 class Reply(BaseModel):
     reply: str = Field(min_length=2, max_length=3000)
+    right_section: int | None = Field(default=None, ge=0, le=183)
 
 
 def get_db(request: Request):
@@ -77,7 +78,7 @@ def create_app(desk=None, database_url=None):
         yield
         app.state.engine.dispose()
 
-    app = FastAPI(title="Nepal HR Help Desk", lifespan=lifespan)
+    app = FastAPI(title="HR Help Desk", description="Answers staff questions from Nepal's labour law", lifespan=lifespan)
     app.mount("/static", StaticFiles(directory=PAGES), name="static")
 
     @app.middleware("http")
@@ -175,6 +176,7 @@ def create_app(desk=None, database_url=None):
         if not ticket:
             raise HTTPException(404, "Ticket not found")
         ticket.reply, ticket.replied_at = body.reply.strip(), now()
+        ticket.right_section = body.right_section
         db.commit()
         return {"ok": True}
 

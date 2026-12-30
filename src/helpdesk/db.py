@@ -43,6 +43,8 @@ class Ticket(Base):
     code: Mapped[str] = mapped_column(String(20), unique=True, index=True)
     opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     reply: Mapped[str | None] = mapped_column(Text)
+    # HR can say which section was the right one, 0 means the Act has no answer
+    right_section: Mapped[int | None] = mapped_column(Integer)
     replied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     question: Mapped[Question] = relationship(back_populates="ticket")
 

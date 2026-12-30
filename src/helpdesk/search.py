@@ -25,10 +25,13 @@ def words(text):
         if not w or w in STOP:
             continue
         # cut simple endings so "leaves" matches "leave"
-        for end in ("ing", "es", "s", "ed"):
-            if w.isascii() and w.endswith(end) and len(w) - len(end) >= 4:
-                w = w[:-len(end)]
-                break
+        if w.isascii():
+            for end in ("ing", "ed", "s"):
+                if w.endswith(end) and len(w) - len(end) >= 3:
+                    w = w[:-len(end)]
+                    break
+            if len(w) > 3:
+                w = w.removesuffix("e")
         out.append(w)
     return out
 
@@ -37,7 +40,7 @@ class KeywordSearch:
     """BM25: rare matching words count more, long texts count less."""
 
     def __init__(self, chunks, k=1.5, b=0.75):
-        self.docs = [Counter(words(text)) for _, text in chunks]
+        self.docs = [Counter(words(text)) for text in chunks]
         self.lengths = np.array([sum(d.values()) for d in self.docs])
         self.average = self.lengths.mean()
         self.k, self.b = k, b
@@ -68,29 +71,37 @@ class MemoryVectors:
 
 def law_key(chunks):
     """A short code that changes when the law text changes."""
-    return hashlib.sha256("\n".join(t for _, t in chunks).encode()).hexdigest()[:16]
+    return hashlib.sha256("\n".join(c.text for c in chunks).encode()).hexdigest()[:16]
 
 
 def law_vectors(embedder, chunks):
-    """Make the vectors once and save them, because this is slow the first time."""
-    path = MODELS / f"law-{law_key(chunks)}.npy"
+    """Vectors are saved, so only new text is worked out next time."""
+    path = MODELS / "law_vectors.npz"
+    keys = [hashlib.sha256(c.text.encode()).hexdigest() for c in chunks]
+    saved = {}
     if path.exists():
-        return np.load(path)
-    vectors = embedder.passages([t for _, t in chunks])
-    np.save(path, vectors)
-    return vectors
+        with np.load(path) as old:
+            saved = dict(zip(old["keys"].tolist(), old["vectors"]))
+    new = {k: c.text for k, c in zip(keys, chunks) if k not in saved}
+    if new:
+        saved |= dict(zip(new, embedder.passages(list(new.values()))))
+        np.savez(path, keys=np.array(list(saved)), vectors=np.vstack(list(saved.values())))
+    return np.vstack([saved[k] for k in keys])
 
 
 class LawSearch:
-    # these two numbers were picked with the dev questions, not the test questions
+    # these numbers were picked with the dev questions, not the test questions
     keyword_weight = 0.03
     topic_weight = 0.05
+    # questions look like each other, so matching an old question counts a bit less
+    question_cost = 0.01
 
-    def __init__(self, embedder, store=None, with_notes=True):
+    def __init__(self, embedder, store=None, with_notes=True, with_questions=True):
         self.sections = load_sections()
-        self.chunks = load_chunks(with_notes)
-        self.numbers = np.array([n for n, _ in self.chunks])
-        self.keyword = KeywordSearch(self.chunks)
+        self.chunks = load_chunks(with_notes, with_questions)
+        self.numbers = np.array([c.section for c in self.chunks])
+        self.is_question = np.array([c.kind == "question" for c in self.chunks])
+        self.keyword = KeywordSearch([c.text for c in self.chunks])
         self.store = store or MemoryVectors(law_vectors(embedder, self.chunks))
 
     def rank(self, question, vector, topics=None, how="both", limit=5):
@@ -102,7 +113,8 @@ class LawSearch:
         elif how == "meaning":
             total = meaning
         else:
-            total = meaning + self.keyword_weight * word / (word.max() + 5)
+            total = (meaning + self.keyword_weight * word / (word.max() + 5)
+                     - self.question_cost * self.is_question)
         best = {}
         for n, score in zip(self.numbers.tolist(), total):
             best[n] = max(best.get(n, -1), float(score))
